@@ -4,6 +4,7 @@ import { ServicesCard } from './ServicesCard'
 import { AudienceCard } from './AudienceCard'
 import { ProgramTabs } from './ProgramTabs'
 import { PurposeSection } from './PurposeSection'
+import { ArticleBody } from './ArticleBody'
 import type { MinistrySection } from '../data/ministries'
 
 export interface Block {
@@ -30,9 +31,17 @@ export function buildBlocks(
     blocks.push({
       key: 'purpose',
       title: 'رؤيتنا',
-      content: <PurposeSection vision={section.vision} />,
+      content: <PurposeSection vision={section.vision} verse={section.visionVerse} />,
     })
   }
+
+  section.articles?.forEach((article, ai) => {
+    blocks.push({
+      key: `article${ai}`,
+      title: article.heading,
+      content: <ArticleBody article={article} />,
+    })
+  })
 
   if (section.stats?.length) {
     blocks.push({ key: 'stats', density: 'tight', content: <StatsCard stats={section.stats} /> })
