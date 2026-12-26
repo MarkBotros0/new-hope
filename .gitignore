@@ -29,3 +29,6 @@ photos-source
 
 # Local agent/editor tooling (dev-server launch config)
 .claude
+
+# Impeccable: per-developer hook consent
+.impeccable/config.local.json

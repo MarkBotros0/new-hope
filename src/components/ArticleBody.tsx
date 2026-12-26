@@ -1,6 +1,7 @@
 import type { Article } from '../data/ministries'
 import { QuoteBlock } from './QuoteBlock'
-import { ServicesCard } from './ServicesCard'
+import { BookShelf } from './BookShelf'
+import { FeatureGrid } from './FeatureGrid'
 
 const card =
   'rounded-2xl border border-secondary-line border-t-4 border-t-secondary bg-white shadow-card'
@@ -13,40 +14,38 @@ export function ArticleBody({ article }: { article: Article }) {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div className={`space-y-4 p-6 sm:p-8 ${card}`}>
-        {article.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="leading-loose text-body">
-            {paragraph}
-          </p>
-        ))}
-        {article.quote && (
-          <QuoteBlock
-            quote={article.quote}
-            className="rounded-xl bg-secondary-soft px-5 py-4"
-          />
-        )}
-      </div>
+      {article.paragraphs.length || article.quote ? (
+        <div className={`space-y-4 p-6 sm:p-8 ${card}`}>
+          {article.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="leading-loose text-body">
+              {paragraph}
+            </p>
+          ))}
+          {article.quote && (
+            <QuoteBlock
+              quote={article.quote}
+              className="rounded-xl bg-secondary-soft px-5 py-4"
+            />
+          )}
+        </div>
+      ) : null}
 
       {article.items?.length ? (
         titled ? (
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {article.items.map((item) => (
-              <li
-                key={item.title}
-                className="rounded-2xl border border-secondary-line bg-white p-5 shadow-card"
-              >
-                <h3 className="font-black text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-loose text-body">{item.body}</p>
-              </li>
-            ))}
-          </ul>
+          <FeatureGrid
+            items={article.items.map((item) => ({ title: item.title ?? '', body: item.body }))}
+          />
         ) : (
-          <ServicesCard items={article.items.map((item) => item.body)} />
+          // The shelf steps out past the prose column on a wide screen, so
+          // six covers in a row keep titles to two or three lines.
+          <div className="lg:-mx-16">
+            <BookShelf titles={article.items.map((item) => item.body)} />
+          </div>
         )
       ) : null}
 
       {article.closing && (
-        <p className="text-center text-lg font-bold leading-loose text-ink">
+        <p className="mx-auto max-w-3xl text-center text-lg font-semibold leading-loose text-ink">
           {article.closing}
         </p>
       )}

@@ -85,6 +85,8 @@ export interface Article {
   heading: string
   paragraphs: string[]
   quote?: Quote
+  /** Titled entries show as cards, each with its topic's icon; untitled
+   *  ones are publication titles and show as a shelf of covers. */
   items?: { title?: string; body: string }[]
   closing?: string
 }
@@ -536,15 +538,26 @@ const online: Ministry = {
       vision:
         'أن نرى كنيسة أكثر نضجًا وفاعلية، يقودها خدام وقادة مؤهلون روحيًا وكتابيًا وعمليًا، قادرون على التأثير الإيجابي في مجتمعاتهم، وصناعة تلاميذ يعكسون حياة المسيح.',
       mission: onlineMission,
-      goals: {
-        label: 'النتائج الأساسية التي نريدها أن تتحقق في متابعي الصفحة',
-        items: [
-          'النمو الروحي والكتابي: خادم يعرف الله وكلمته بصورة أعمق.',
-          'التجهيز الخدمي والقيادي: خادم يمتلك المعرفة والمهارات اللازمة للخدمة.',
-          'النضج والتغيير الشامل: خادم ينمو روحيًا وفكريًا وشخصيًا وعمليًا.',
-          'التأثير وصناعة التلاميذ: خادم قادر على تجهيز آخرين وإحداث تأثير ممتد.',
-        ],
-      },
+      // The document writes each outcome as «name: statement»; split there
+      // so the name can head its entry. No word is changed.
+      articles: [
+        {
+          heading: 'النتائج الأساسية التي نريدها أن تتحقق في متابعي الصفحة',
+          paragraphs: [],
+          items: [
+            { title: 'النمو الروحي والكتابي', body: 'خادم يعرف الله وكلمته بصورة أعمق.' },
+            {
+              title: 'التجهيز الخدمي والقيادي',
+              body: 'خادم يمتلك المعرفة والمهارات اللازمة للخدمة.',
+            },
+            { title: 'النضج والتغيير الشامل', body: 'خادم ينمو روحيًا وفكريًا وشخصيًا وعمليًا.' },
+            {
+              title: 'التأثير وصناعة التلاميذ',
+              body: 'خادم قادر على تجهيز آخرين وإحداث تأثير ممتد.',
+            },
+          ],
+        },
+      ],
     },
   ],
 }

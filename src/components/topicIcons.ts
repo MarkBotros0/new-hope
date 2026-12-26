@@ -4,6 +4,7 @@ import {
   BookOpen,
   BookOpenCheck,
   Brain,
+  Clapperboard,
   Briefcase,
   Bus,
   CalendarHeart,
@@ -15,19 +16,25 @@ import {
   HeartCrack,
   HeartHandshake,
   HeartPulse,
+  Headphones,
+  Highlighter,
   ImageOff,
   Megaphone,
   MirrorRound,
+  Mountain,
   PiggyBank,
   Presentation,
+  ScrollText,
   Shield,
   ShoppingBasket,
   Sprout,
   Stethoscope,
+  TabletSmartphone,
   Triangle,
   Users,
   UsersRound,
   UtensilsCrossed,
+  Wrench,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -72,6 +79,18 @@ const icons: Record<string, LucideIcon> = {
   'لقاء روحي أسبوعي لمجموعات البنات': UsersRound,
   'أيام روحية للبنات: ترفيهية وتوعية نفسية': HandHeart,
   'قوافل طبية': Ambulance,
+  // ماذا نقدم؟ — خدمة النشر: one icon per format the work comes in
+  'الإصدارات المطبوعة': BookOpen,
+  'الإصدارات الصوتية': Headphones,
+  'المحتوى المرئي': Clapperboard,
+  'الإصدارات الرقمية': TabletSmartphone,
+  'نصوص الكتاب المقدس': ScrollText,
+  'النصوص الكتابية المشروحة': Highlighter,
+  // النتائج الأساسية — خدمة الاونلاين
+  'النمو الروحي والكتابي': Sprout,
+  'التجهيز الخدمي والقيادي': Wrench,
+  'النضج والتغيير الشامل': Mountain,
+  'التأثير وصناعة التلاميذ': UsersRound,
 }
 
 export function topicIcon(label: string): LucideIcon | undefined {
