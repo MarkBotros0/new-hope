@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { ServicesMenu } from './ServicesMenu'
-import { serviceNav } from '../data/ministries'
+import { serviceName, serviceNav } from '../data/ministries'
 
 /** Fallback brand mark: an orange cross on black, echoing the New Hope logo. */
 function LogoFallback() {
@@ -179,7 +179,7 @@ export function SiteHeader() {
                       }`
                     }
                   >
-                    خدمة {service.label}
+                    {serviceName(service.label)}
                   </NavLink>
                 </li>
               ))}

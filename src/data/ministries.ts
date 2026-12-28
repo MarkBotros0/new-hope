@@ -814,6 +814,12 @@ export interface NavNode {
 
 /** The الخدمات menu, derived from the ministries so the two never drift.
  *  A page with more than one section contributes a nested level. */
+/** A service's full name for menus and cards. Shorthand nav labels (الشباب…)
+ *  get "خدمة" in front; labels that already carry it stay as they are, so a
+ *  card never reads "خدمة خدمة …". */
+export const serviceName = (label: string) =>
+  label.startsWith('خدمة') ? label : `خدمة ${label}`
+
 export const serviceNav: NavNode[] = ministries.map((m) => ({
   label: m.navLabel,
   path: `/${m.slug}`,

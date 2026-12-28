@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { serviceNav } from '../data/ministries'
+import { serviceName, serviceNav } from '../data/ministries'
 
 /** The services as cards, each led by its own photo, so the shape of the work
  *  is visible outside the nav menu too. Only "تعرّف على الخدمة" is clickable —
@@ -35,7 +35,7 @@ export function ServiceLinkCards() {
               <span className="mb-3 block h-1 w-10 rounded-full bg-secondary transition-all duration-300 group-hover:w-16" />
               {/* The nav labels are shorthand (الشباب…); on a card standing on
                   its own the full "خدمة …" name reads better. */}
-              <h3 className="text-xl font-black text-white">خدمة {service.label}</h3>
+              <h3 className="text-xl font-black text-white">{serviceName(service.label)}</h3>
             </div>
           </div>
 
@@ -47,7 +47,7 @@ export function ServiceLinkCards() {
                 service it belongs to. */}
             <Link
               to={service.path}
-              aria-label={`تعرّف على خدمة ${service.label}`}
+              aria-label={`تعرّف على ${serviceName(service.label)}`}
               className="mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-sm font-bold text-secondary-dark transition-all duration-300 hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-dark focus-visible:ring-offset-2"
             >
               تعرّف على الخدمة

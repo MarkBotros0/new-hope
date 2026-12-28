@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowLeft, ChevronDown } from 'lucide-react'
-import { serviceNav } from '../data/ministries'
+import { serviceName, serviceNav } from '../data/ministries'
 
 /** Desktop الخدمات dropdown.
  *
@@ -88,7 +88,7 @@ export function ServicesMenu() {
                   to={service.path}
                   // The blurb is a description, not part of the link's name —
                   // otherwise both spans run together into one unreadable label.
-                  aria-label={`خدمة ${service.label}`}
+                  aria-label={serviceName(service.label)}
                   aria-describedby={service.blurb ? `${panelId}${service.path}` : undefined}
                   className="group flex h-full gap-3 rounded-xl border border-transparent p-3 transition hover:border-secondary-line hover:bg-secondary-soft/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-dark"
                 >
@@ -110,7 +110,7 @@ export function ServicesMenu() {
                   <span className="min-w-0">
                     {/* The arrow is the one moving part: the gap opens on hover. */}
                     <span className="flex items-center gap-1.5 font-bold leading-snug text-ink transition-all duration-300 group-hover:gap-2.5">
-                      خدمة {service.label}
+                      {serviceName(service.label)}
                       <ArrowLeft
                         size={14}
                         aria-hidden="true"
