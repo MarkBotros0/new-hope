@@ -25,6 +25,10 @@ function RowLabel({ children }: { children: string }) {
   )
 }
 
+/** خدماتنا وبرامجنا is hidden at the client's request (2026-12-28). Its
+ *  content stays in `about.services`; set this back to true to show it. */
+const showServices = false
+
 /** The page's sections, in reading order, for the jump bar under the banner. */
 const jumpLinks = [
   { id: 'who', label: 'من نحن؟' },
@@ -33,7 +37,7 @@ const jumpLinks = [
   { id: 'values', label: 'قيمنا' },
   { id: 'leadership', label: 'القيادة' },
   { id: 'reach', label: 'نطاق العمل' },
-  { id: 'services', label: 'خدماتنا وبرامجنا' },
+  ...(showServices ? [{ id: 'services', label: 'خدماتنا وبرامجنا' }] : []),
 ]
 
 /** The services in the shape the service pages' program tabs take: titled
@@ -182,11 +186,13 @@ export function AboutPage() {
         </Section>
       </div>
 
-      <Section id="services" className="scroll-anchor" title="خدماتنا وبرامجنا" lead={about.servicesLead}>
-        {/* One service at a time, in the tabs the service pages use for
-            their programs, rather than five long cards in a column. */}
-        <ProgramTabs programs={servicePrograms} />
-      </Section>
+      {showServices && (
+        <Section id="services" className="scroll-anchor" title="خدماتنا وبرامجنا" lead={about.servicesLead}>
+          {/* One service at a time, in the tabs the service pages use for
+              their programs, rather than five long cards in a column. */}
+          <ProgramTabs programs={servicePrograms} />
+        </Section>
+      )}
     </main>
   )
 }
