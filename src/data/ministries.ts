@@ -531,6 +531,8 @@ const online: Ministry = {
   slug: 'online',
   navLabel: 'خدمة الاونلاين',
   title: 'خدمة الاونلاين',
+  // Condensed from this ministry's رسالة, at the user's request (2026-12-28).
+  navBlurb: 'تجهيز الخدام والقادة المسيحيين بمحتوى كتابي وعملي، وبرامج تدريبية وموارد تعليمية.',
   // The service pages show no مهمة panel, so the mission introduces the page.
   description: onlineMission,
   sections: [
@@ -603,6 +605,8 @@ const publishing: Ministry = {
   slug: 'publishing',
   navLabel: 'خدمة النشر',
   title: 'خدمة النشر',
+  // Condensed from this ministry's رؤيتنا, at the user's request (2026-12-28).
+  navBlurb: 'إصدارات كتابية مطبوعة ومسموعة ومرئية ورقمية، تتيح كلمة الله للأطفال والكبار بلغة واضحة.',
   heroPhoto: publishingPhotos.hero,
   sections: [
     {
@@ -733,6 +737,8 @@ const women: Ministry = {
   slug: 'women',
   navLabel: 'خدمة السيدات',
   title: 'خدمة السيدات',
+  // The same summary message-of-hope uses for this ministry.
+  navBlurb: 'تلمذة ومجموعات دعم وتمكين اقتصادي للسيدات المعيلات واللاجئات.',
   heroPhoto: womenPhoto,
   sections: [
     {
