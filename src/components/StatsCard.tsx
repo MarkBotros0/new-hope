@@ -4,7 +4,12 @@ import type { Stat } from '../data/ministries'
  *  with a vivid rule as the card's single accent. Non-interactive. */
 export function StatsCard({ stats }: { stats: Stat[] }) {
   return (
-    <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div
+      className={`mx-auto grid gap-3 sm:gap-4 ${
+        // A lone figure sits centred rather than in the first of four slots.
+        stats.length === 1 ? 'max-w-xs grid-cols-1' : 'max-w-4xl grid-cols-2 lg:grid-cols-4'
+      }`}
+    >
       {stats.map((s) => (
         <div
           key={s.label}
